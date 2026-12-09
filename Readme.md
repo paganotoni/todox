@@ -12,7 +12,8 @@ TODOx is a todo list app built with Go, HTMX, Tailwind CSS and SQLite to store t
 
 The stack aims to be as simple as possible. It consists of:
 
-- Go is the main language.
+- Go (1.27+) is the main language.
+- Leapkit (`go.leapkit.dev/core` and `go.leapkit.dev/tools`) for routing, server/database utilities, migrations, and live reload.
 - Gomponents to render our HTML on the server.
 - HTMX for the interactions with the user.
 - Tailwind CSS for styling (CDN).
@@ -25,29 +26,57 @@ The storage of the application is a shiny SQLite database.
 
 ## Running in development
 
-### Setup
-In order to run the app in development you should run the setup cli, it will download the standalone CLI. You can do this by running the following command:
+### Prerequisites
 
+- Go 1.27 or newer (with CGO enabled for `go-sqlite3`).
+
+### Setup
+
+Download the Go modules and run the database migrations using Leapkit's Go tool directives:
+
+```sh
+go mod download
+go tool db migrate
 ```
-go run ./cmd/setup
+
+Other available database tool commands:
+
+```sh
+go tool db create                       # Create the database
+go tool db drop                         # Drop the database
+go tool db reset                        # Drop, create, and migrate the database
+go tool db generate_migration <name>    # Generate a new SQL migration in internal/migrations
 ```
+
+You can also run the embedded migrator directly with `go run ./cmd/migrate`.
 
 ### Running
-To run the app in development mode (with hot recompile) you can run the following command:
 
-```
-kit dev
+To run the app in development mode (with hot recompile via `Procfile`), run:
+
+```sh
+go tool dev
 ```
 
-And visit http://localhost:3000 to see the app running.
+Or run the server directly without hot reload:
+
+```sh
+go run ./cmd/app
+```
+
+Then visit http://localhost:3000 to see the app running. Environment variables from a local `.env` file are loaded automatically on startup.
 
 ## Deploying
 
-The app contains a Dockerfile that can be used to build images and deploy to any container platform.
+The app contains a `Dockerfile` (based on `golang:1.27-alpine`) that builds the `migrate` and `app` binaries and runs `migrate && app` on startup, ready to deploy to any container platform or with Kamal (`config/deploy.yml`).
 
-A few environment variables to consider are:
+Environment variables supported by the application:
 
 ```
-GO_ENV  - The environment the app is running in (def: development)
-PORT    - The port the app will run on. Defaults "3000"
+HOST            - The host to bind to (default: "0.0.0.0")
+PORT            - The port the app will run on (default: "3000")
+DATABASE_URL    - SQLite database file path (default: "database.db")
+SESSION_SECRET  - Secret key for session cookies (default: "secret_key")
+SESSION_NAME    - Session cookie name (default: "todox_session")
+GO_ENV          - The environment the app is running in (default: "development")
 ```
