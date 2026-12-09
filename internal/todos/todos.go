@@ -10,8 +10,8 @@ type Instance struct {
 	Completed bool
 }
 
-// TodoService is the interface that wraps the basic CRUD operations
-// for the Todo model
+// Service is the interface that wraps the basic CRUD operations
+// for the Todo model.
 type Service interface {
 	Find(id uuid.UUID) (Instance, error)
 	Create(todo *Instance) error

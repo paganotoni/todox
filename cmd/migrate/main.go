@@ -10,9 +10,10 @@ import (
 	"go.leapkit.dev/core/db"
 )
 
-// The migrate command is used to ship our application
-// with the latest database schema migrator. which can be invoked
-// by running `migrate`.
+// The migrate command ships our application with the latest
+// embedded database schema migrator, which can be invoked
+// by running `migrate` (or `go run ./cmd/migrate`).
+// During development, you can also use `go tool db migrate`.
 func main() {
 	conn, err := internal.DBFn()
 	if err != nil {
