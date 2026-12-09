@@ -4,11 +4,16 @@ concurrency:
   cancel-in-progress: true
 on:
   workflow_dispatch:
+  release:
+    types: [released]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment:
+      name: production
+      url: https://todox.antoniopagano.com
     env:
       DOCKER_BUILDKIT: 1
       GO_ENV: production
