@@ -68,7 +68,7 @@ Then visit http://localhost:3000 to see the app running. Environment variables f
 
 ## Deploying
 
-The app contains a `Dockerfile` (based on `golang:1.27-alpine`) that builds the `migrate` and `app` binaries and runs `migrate && app` on startup, ready to deploy to any container platform or with Kamal (`config/deploy.yml`).
+The app contains a `Dockerfile` (multi-stage build using `golang:1.27-trixie` and `debian:trixie-slim`) that builds the `migrate` and `app` binaries and runs `migrate && exec app` on startup, ready to deploy to any container platform or with Kamal (`config/deploy.yml`).
 
 Environment variables supported by the application:
 
