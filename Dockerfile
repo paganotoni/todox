@@ -1,30 +1,28 @@
-FROM golang:1.27-alpine AS builder
-RUN apk --update add build-base curl
+FROM golang:1.27-trixie AS builder
 
 WORKDIR /src/todox
 
-ADD go.mod .
+COPY go.mod go.sum ./
 RUN go mod download
 
-ADD . .
+COPY . .
 
 # Copy everything in assets to the public folder
 RUN cp internal/assets/* public/
 
 # Building the migrate command
-RUN go build -tags osusergo,netgo -buildvcs=false -o bin/migrate ./cmd/migrate
+RUN CGO_ENABLED=1 go build -tags osusergo,netgo -buildvcs=false -o bin/migrate ./cmd/migrate
 
 # Building the app
-RUN go build -tags osusergo,netgo -buildvcs=false -o bin/app ./cmd/app
+RUN CGO_ENABLED=1 go build -tags osusergo,netgo -buildvcs=false -o bin/app ./cmd/app
 
-FROM alpine
-RUN apk add --no-cache ca-certificates
-
-WORKDIR /bin/
+FROM debian:trixie-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copying binaries
-COPY --from=builder /src/todox/bin/migrate .
-COPY --from=builder /src/todox/bin/app .
+COPY --from=builder /src/todox/bin/migrate /usr/local/bin/migrate
+COPY --from=builder /src/todox/bin/app /usr/local/bin/app
 
-SHELL ["/bin/ash", "-c"]
-CMD migrate && app
+CMD ["/bin/sh", "-c", "migrate && exec app"]
