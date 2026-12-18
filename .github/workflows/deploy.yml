@@ -24,7 +24,7 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - run: gem install kamal -v 2.8.1
+      - run: gem install kamal -v 2.13.0
       - uses: webfactory/ssh-agent@v0.9.1
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
