@@ -22,18 +22,15 @@ func Index(w http.ResponseWriter, r *http.Request) {
 
 	p := page(
 		Div(
-			Input(
-				Class("search-input"),
-				ID("search"), Type("search"), Name("keyword"),
-				hx.Trigger("keyup delay:200ms"), hx.Get("/todos/search"), hx.Target("#todoList"), hx.Swap("innerHTML"),
-				Placeholder("Type in to search"),
-			),
-
-			Hr(Class("divider")),
-			Ul(
-				ID("todoList"),
-				Class("todo-list"),
-				todoListHTML(list),
+			Class("todo-app"),
+			Div(
+				Class("search-wrap"),
+				Input(
+					Class("search-input"),
+					ID("search"), Type("search"), Name("keyword"),
+					hx.Trigger("keyup delay:200ms"), hx.Get("/todos/search"), hx.Target("#todoList"), hx.Swap("innerHTML"),
+					Placeholder("Type in to search"),
+				),
 			),
 
 			Div(
@@ -45,6 +42,13 @@ func Index(w http.ResponseWriter, r *http.Request) {
 					Input(Type("text"), ID("content"), Name("Content"), Class("todo-input"), Placeholder("TODO Content"), Attr("autofocus")),
 					Button(Class("btn btn-primary"), Text("Create")),
 				),
+			),
+
+			Hr(Class("divider")),
+			Ul(
+				ID("todoList"),
+				Class("todo-list"),
+				todoListHTML(list),
 			),
 		),
 	)
