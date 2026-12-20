@@ -25,8 +25,6 @@ github.com/mattn/go-sqlite3 v1.14.32 h1:JD12Ag3oLy1zQA+BNn74xRgaBbdhbNIDYvQUEuuE
 github.com/mattn/go-sqlite3 v1.14.32/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxUwlHK0RXw+Y=
 github.com/spf13/pflag v1.0.6 h1:jFzHGLGAlb3ruxLB8MhbI6A8+AQX/2eW4qeyNZXNp2o=
 github.com/spf13/pflag v1.0.6/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
-go.antoniopagano.com/tailo v0.0.11 h1:IwGTMw9fDkAPiC1ru0UwvIu02Vas2K9BcglXcMj30+8=
-go.antoniopagano.com/tailo v0.0.11/go.mod h1:1lrnCSQE6+RVvJ1h9LtjDnxcURHA7N6PCfgs1L/uwR8=
 go.leapkit.dev/core v0.1.16 h1:oGhAbPn2mXJQrA4nYb2DHOVGlfdLSstZdOdW+qSMZyY=
 go.leapkit.dev/core v0.1.16/go.mod h1:nRT9gt5MX7YVstBvURVgjyp+5LE76kEemZiAiyZqfSU=
 go.leapkit.dev/tools v0.1.12 h1:jPL0j5DN9pc7dHToHcFwEsF/VDQ5FWtg/ydHR8XKZqc=

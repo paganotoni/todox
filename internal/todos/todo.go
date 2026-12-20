@@ -8,13 +8,16 @@ import (
 )
 
 func todoHTML(t Instance) Node {
+	itemClass := "todo-item"
+	if t.Completed {
+		itemClass += " todo-item-completed"
+	}
+
 	return Li(
-		Class("bg-white p-3 border flex flex-row items-center rounded gap-2"),
-		If(t.Completed, Class("bg-gray-50")),
-		If(!t.Completed, Class("bg-white")),
+		Class(itemClass),
 
 		Span(
-			Class("flex h-6 items-center"),
+			Class("todo-checkbox-wrap"),
 			Div(
 				Input(
 					Name("Completed"), If(t.Completed, Checked()), Type("checkbox"), ID("complete_"+t.ID.String()),
@@ -23,7 +26,7 @@ func todoHTML(t Instance) Node {
 					hx.Target("closest li"),
 					hx.Swap("outerHTML"),
 
-					Class("h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"),
+					Class("todo-checkbox"),
 				),
 				Input(
 					Name("Completed"), Type("hidden"), Value("false"), ID("not_complete_"+t.ID.String()),
@@ -32,11 +35,11 @@ func todoHTML(t Instance) Node {
 		),
 
 		Span(
-			Class("flex-grow items-center"),
-			If(t.Completed, Span(Class("line-through"), Text(t.Content))),
+			Class("todo-content"),
+			If(t.Completed, Span(Class("todo-content-completed"), Text(t.Content))),
 			If(!t.Completed,
 				Span(
-					Class("cursor-pointer underline flex flex-row gap-2 items-center"),
+					Class("todo-edit-trigger"),
 
 					Attr("_", "on htmx:afterRequest if detail.successful tell #content set you.value to ''"),
 					hx.Get("/todos/"+t.ID.String()+"/edit"),
@@ -54,7 +57,7 @@ func todoHTML(t Instance) Node {
 		),
 
 		Span(
-			Class("bg-red-500 text-white py-2 px-3 rounded cursor-pointer"),
+			Class("btn btn-danger"),
 			hx.Confirm("Are you sure you wish to delete this TODO?"),
 			hx.Delete("/todos/"+t.ID.String()),
 			hx.Swap("outerHTML"),
@@ -70,7 +73,7 @@ func todoListHTML(todos []Instance) Group {
 	if len(todos) == 0 {
 		return []Node{
 			Li(
-				Class("p-10 bg-white rounded border text-center"),
+				Class("todo-empty"),
 				Text("No todos found."),
 			),
 		}

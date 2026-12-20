@@ -1,6 +1,6 @@
 # TODOx
 
-TODOx is a todo list app built with Go, HTMX, Tailwind CSS and SQLite to store the data. The original goal of this app is to try HTMX and see how it can be used to build a simple app.
+TODOx is a todo list app built with Go, HTMX, CSS, and SQLite to store the data. The original goal of this app is to try HTMX and see how it can be used to build a simple app.
 
 ## Features
 
@@ -16,7 +16,7 @@ The stack aims to be as simple as possible. It consists of:
 - Leapkit (`go.leapkit.dev/core` and `go.leapkit.dev/tools`) for routing, server/database utilities, migrations, and live reload.
 - Gomponents to render our HTML on the server.
 - HTMX for the interactions with the user.
-- Tailwind CSS for styling (CDN).
+- Plain CSS for styling.
 - SQLite as the database.
 
 ## Architecture
@@ -65,6 +65,16 @@ go run ./cmd/app
 ```
 
 Then visit http://localhost:3000 to see the app running. Environment variables from a local `.env` file are loaded automatically on startup.
+
+## Running E2E tests
+
+End-to-end browser tests live in `tests/` using [e2e](https://e2e.com/). The runner automatically creates a temporary SQLite database, runs migrations, and starts the Go app on a free port:
+
+```sh
+cd tests
+npm install
+npm run test:e2e
+```
 
 ## Deploying
 

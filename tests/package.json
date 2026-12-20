@@ -1,0 +1,13 @@
+{
+  "name": "todox-e2e",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "e2e": "^0.26.1",
+    "@e2e-dev/web": "^0.17.2",
+    "@e2e-dev/core": "^0.26.1"
+  },
+  "scripts": {
+    "test:e2e": "e2e run"
+  }
+}

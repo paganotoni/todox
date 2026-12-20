@@ -1,6 +1,4 @@
-cmd/tailwindcss
 tmp
 bin
 *.db**
-public/application.css
 .env

@@ -12,17 +12,16 @@ func page(yield Node) Node {
 			Meta(Charset("utf-8")),
 
 			TitleEl(Text("TodoX")),
+			Link(Rel("stylesheet"), Href("/public/application.css")),
 			Script(Src("https://unpkg.com/htmx.org@2.0.0/dist/htmx.min.js")),
 			Script(Src("https://unpkg.com/hyperscript.org@0.9.8")),
-			Script(Src("https://cdn.tailwindcss.com?plugins=forms,typography,line-clamp")),
 		),
 
 		Body(
-			Class("h-full bg-gray-100 pb-10 pt-10"),
 			Div(
-				Class("max-w-[1500px] mx-auto px-5"),
+				Class("container"),
 				H1(
-					Class("text-2xl mb-2 font-bold"),
+					Class("page-title"),
 					Text("TodoX List"),
 				),
 

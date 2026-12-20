@@ -7,9 +7,6 @@ RUN go mod download
 
 COPY . .
 
-# Copy everything in assets to the public folder
-RUN cp internal/assets/* public/
-
 # Building the migrate command
 RUN CGO_ENABLED=1 go build -tags osusergo,netgo -buildvcs=false -o bin/migrate ./cmd/migrate
 
