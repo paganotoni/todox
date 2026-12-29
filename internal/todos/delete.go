@@ -10,7 +10,7 @@ import (
 )
 
 func Delete(w http.ResponseWriter, r *http.Request) {
-	todos := r.Context().Value("todoService").(*service)
+	todos := ServiceKey.MustGet(r.Context())
 
 	id := uuid.FromStringOrNil(r.PathValue("id"))
 	err := todos.Delete(id)

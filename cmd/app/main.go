@@ -1,21 +1,32 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log/slog"
-	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
 
 	"todox/internal"
 
-	// Load environment variables
-	_ "go.leapkit.dev/core/tools/envload"
-
 	// sqlite3 driver
 	_ "github.com/mattn/go-sqlite3"
+	"go.leapkit.dev/core/env"
 )
 
 func main() {
-	addr, server := internal.New()
-	slog.Info(fmt.Sprintf("> Starting todox at %s", addr))
-	http.ListenAndServe(addr, server)
+	if err := env.Load(); err != nil {
+		slog.Error("error loading .env file", "error", err)
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	srv := internal.New()
+	slog.Info(fmt.Sprintf("> Starting todox at %s", srv.Addr()))
+	if err := srv.ListenAndServe(ctx); err != nil {
+		slog.Error("server exited with error", "error", err)
+		os.Exit(1)
+	}
 }

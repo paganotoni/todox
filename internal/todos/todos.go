@@ -1,6 +1,12 @@
 package todos
 
-import "github.com/gofrs/uuid/v5"
+import (
+	"github.com/gofrs/uuid/v5"
+	"go.leapkit.dev/core/server"
+)
+
+// ServiceKey is the typed context key for the Todo service.
+var ServiceKey = server.NewKey[Service]()
 
 // Instance is a model that represents a todo item
 // in the database
