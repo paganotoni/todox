@@ -37,12 +37,16 @@ func Edit(w http.ResponseWriter, r *http.Request) {
 			hx.Target("closest li"),
 
 			Input(
-				Value(todo.Content), Type("text"), Name("content"), Class("todo-input"),
+				Value(todo.Content), Type("text"), Name("content"), Class("todo-input"), Attr("autofocus"),
 			),
 			Button(
 				Class("btn btn-success"),
 				Text("Save"),
 			),
+		),
+		P(
+			Class("todo-edit-hint"),
+			Text("Press Esc to cancel"),
 		),
 	)
 
