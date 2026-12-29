@@ -20,7 +20,17 @@ func Index(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	cssPath := "/public/application.css"
+	if vlr := server.Valuer(r.Context()); vlr != nil {
+		if assetPath, ok := vlr.Value("assetPath").(func(string) (string, error)); ok {
+			if p, err := assetPath("application.css"); err == nil {
+				cssPath = p
+			}
+		}
+	}
+
 	p := page(
+		cssPath,
 		list,
 		Group{
 			Section(

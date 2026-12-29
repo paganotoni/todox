@@ -1,13 +1,11 @@
 package todos
 
 import (
-	"todox/public"
-
 	. "maragu.dev/gomponents"
 	. "maragu.dev/gomponents/html"
 )
 
-func page(all []Instance, yield Node) Node {
+func page(cssPath string, all []Instance, yield Node) Node {
 	return Doctype(
 		HTML(
 			Lang("en"),
@@ -16,7 +14,7 @@ func page(all []Instance, yield Node) Node {
 				Meta(Charset("utf-8")),
 
 				TitleEl(Text("TodoX")),
-				Link(Rel("stylesheet"), Href(public.Path("application.css"))),
+				Link(Rel("stylesheet"), Href(cssPath)),
 				Script(Src("https://unpkg.com/htmx.org@2.0.0/dist/htmx.min.js")),
 				Script(Src("https://unpkg.com/hyperscript.org@0.9.8")),
 				Script(Raw(`
