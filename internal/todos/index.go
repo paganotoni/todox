@@ -11,7 +11,7 @@ import (
 )
 
 func Index(w http.ResponseWriter, r *http.Request) {
-	todos := r.Context().Value("todoService").(*service)
+	todos := ServiceKey.MustGet(r.Context())
 
 	list, err := todos.List()
 	if err != nil {

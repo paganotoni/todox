@@ -1,3 +1,4 @@
+-- no-transaction
 PRAGMA journal_mode = wal;
 PRAGMA busy_timeout = 5000;
 PRAGMA synchronous = NORMAL;

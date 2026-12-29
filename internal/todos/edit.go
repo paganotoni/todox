@@ -12,7 +12,7 @@ import (
 )
 
 func Edit(w http.ResponseWriter, r *http.Request) {
-	todos := r.Context().Value("todoService").(*service)
+	todos := ServiceKey.MustGet(r.Context())
 
 	id := uuid.FromStringOrNil(r.PathValue("id"))
 	todo, err := todos.Find(id)

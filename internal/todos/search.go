@@ -8,7 +8,7 @@ import (
 )
 
 func SearchItem(w http.ResponseWriter, r *http.Request) {
-	todos := r.Context().Value("todoService").(*service)
+	todos := ServiceKey.MustGet(r.Context())
 	keyword := r.FormValue("keyword")
 
 	list, err := todos.Search(keyword)
