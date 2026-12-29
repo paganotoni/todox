@@ -16,7 +16,6 @@ func page(cssPath string, all []Instance, yield Node) Node {
 				TitleEl(Text("TodoX")),
 				Link(Rel("stylesheet"), Href(cssPath)),
 				Script(Src("https://unpkg.com/htmx.org@2.0.0/dist/htmx.min.js")),
-				Script(Src("https://unpkg.com/hyperscript.org@0.9.8")),
 				Script(Raw(`
 					(function(){
 						try {

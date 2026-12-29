@@ -61,11 +61,6 @@ func New() Server {
 		server.WithPort(cmp.Or(os.Getenv("PORT"), "3000")),
 		server.WithAssets(public.Files, "/public/"),
 		server.WithServices(services),
-
-		server.WithSession(
-			cmp.Or(os.Getenv("SESSION_SECRET"), "secret_key"),
-			cmp.Or(os.Getenv("SESSION_NAME"), "todox_session"),
-		),
 	)
 
 	r.HandleFunc("GET /{$}", todos.Index)

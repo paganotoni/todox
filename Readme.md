@@ -86,7 +86,5 @@ Environment variables supported by the application:
 HOST            - The host to bind to (default: "0.0.0.0")
 PORT            - The port the app will run on (default: "3000")
 DATABASE_URL    - SQLite database file path (default: "database.db")
-SESSION_SECRET  - Secret key for session cookies (default: "secret_key")
-SESSION_NAME    - Session cookie name (default: "todox_session")
 GO_ENV          - The environment the app is running in (default: "development")
 ```

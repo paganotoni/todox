@@ -134,7 +134,7 @@ func todoHTML(t Instance) Node {
 					Type("button"),
 					Class("todo-trigger"),
 					Attr("aria-label", "Edit task: "+t.Content),
-					Attr("_", "on htmx:afterRequest if detail.successful tell #content set you.value to ''"),
+					Attr("hx-on::after-request", "if(event.detail.successful){document.getElementById('content').value=''}"),
 					hx.Get("/todos/"+t.ID.String()+"/edit"),
 					hx.Target("closest li"),
 					hx.Swap("outerHTML settle:0ms"),
