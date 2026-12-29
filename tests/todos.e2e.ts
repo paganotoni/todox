@@ -18,28 +18,28 @@ test.describe('todos', { tags: ['todos'] }, () => {
     screen: Parameters<Parameters<typeof test>[1]>[0]['screen'],
     content: string,
   ) => {
-    await screen.getByPlaceholder('TODO Content').fill(content);
-    await screen.getByRole('button', 'Create').tap();
+    await screen.getByPlaceholder('Add a task and press Enter...').fill(content);
+    await screen.getByRole('button', 'Add task').tap();
     await screen.getByRole('listitem').filter({ hasText: content }).waitFor();
   };
 
   test('renders the empty state and loads the stylesheet', async ({ request, screen }) => {
     const css = await request.get('/public/application.css');
 
-    await expect(screen.getByRole('heading', 'TodoX List')).toBeVisible();
-    await expect(screen.getByText('No todos found.')).toBeVisible();
+    await expect(screen.getByRole('heading', 'TodoX')).toBeVisible();
+    await expect(screen.getByText('All clear')).toBeVisible();
     expect(css.status).toBe(200);
   });
 
   test('creates a todo and clears the input', async ({ screen }) => {
-    const input = screen.getByPlaceholder('TODO Content');
+    const input = screen.getByPlaceholder('Add a task and press Enter...');
     await input.fill(first);
-    await screen.getByRole('button', 'Create').tap();
+    await screen.getByRole('button', 'Add task').tap();
     await screen.getByRole('listitem').filter({ hasText: first }).waitFor();
 
     await expect(screen.getByRole('listitem')).toHaveCount(1);
     await expect(screen.getByRole('listitem').filter({ hasText: first })).toBeVisible();
-    await expect(screen.getByText('No todos found.')).not.toBeVisible();
+    await expect(screen.getByText('All clear')).not.toBeVisible();
     await expect(input).toHaveValue('');
   });
 
@@ -108,7 +108,7 @@ test.describe('todos', { tags: ['todos'] }, () => {
     await createTodo(screen, first);
     await createTodo(screen, second);
 
-    const search = screen.getByPlaceholder('Type in to search');
+    const search = screen.getByPlaceholder('Search tasks...');
     await search.fill('groceries');
     await search.press('End');
 

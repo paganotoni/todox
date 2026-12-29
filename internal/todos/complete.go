@@ -2,9 +2,11 @@ package todos
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/gofrs/uuid/v5"
 	"go.leapkit.dev/core/server"
+	. "maragu.dev/gomponents"
 )
 
 func Complete(w http.ResponseWriter, r *http.Request) {
@@ -26,5 +28,28 @@ func Complete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	todoHTML(todo).Render(w)
+	all, err := todos.List()
+	if err != nil {
+		server.Error(w, err, http.StatusInternalServerError)
+
+		return
+	}
+
+	keyword := r.FormValue("keyword")
+	visible := all
+	if strings.TrimSpace(keyword) != "" {
+		visible, err = todos.Search(keyword)
+		if err != nil {
+			server.Error(w, err, http.StatusInternalServerError)
+
+			return
+		}
+	}
+
+	Group{
+		todoListHTML(visible, keyword),
+		headerTallyHTML(all, true),
+		progressTrackHTML(all, true),
+		stripHintHTML(len(visible), len(all), keyword, true),
+	}.Render(w)
 }
