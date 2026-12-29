@@ -36,11 +36,11 @@ func Index(w http.ResponseWriter, r *http.Request) {
 			Section(
 				Class("capture-zone"),
 				Attr("aria-label", "Add a new task"),
-				Attr("_", "on htmx:afterRequest if detail.successful tell [#content,#search] set you.value to ''"),
 				Form(
 					Class("todo-form"),
 					hx.Post("/todos/"),
 					hx.Target("#todoList"),
+					Attr("hx-on::after-request", "if(event.detail.successful){this.reset();document.getElementById('search').value=''}"),
 					Div(
 						Class("capture-field"),
 						Label(For("content"), Class("sr-only"), Text("New task")),
