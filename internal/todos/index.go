@@ -21,36 +21,64 @@ func Index(w http.ResponseWriter, r *http.Request) {
 	}
 
 	p := page(
-		Div(
-			Class("todo-app"),
-			Div(
-				Class("search-wrap"),
-				Input(
-					Class("search-input"),
-					ID("search"), Type("search"), Name("keyword"),
-					hx.Trigger("keyup delay:200ms"), hx.Get("/todos/search"), hx.Target("#todoList"), hx.Swap("innerHTML"),
-					Placeholder("Type in to search"),
-				),
-			),
-
-			Div(
-				Class("todo-form-card"),
+		list,
+		Group{
+			Section(
+				Class("capture-zone"),
+				Attr("aria-label", "Add a new task"),
 				Attr("_", "on htmx:afterRequest if detail.successful tell [#content,#search] set you.value to ''"),
 				Form(
 					Class("todo-form"),
-					hx.Post("/todos/"), hx.Target("#todoList"),
-					Input(Type("text"), ID("content"), Name("Content"), Class("todo-input"), Placeholder("TODO Content"), Attr("autofocus")),
-					Button(Class("btn btn-primary"), Text("Create")),
+					hx.Post("/todos/"),
+					hx.Target("#todoList"),
+					Div(
+						Class("capture-field"),
+						Label(For("content"), Class("sr-only"), Text("New task")),
+						Input(
+							Type("text"),
+							ID("content"),
+							Name("Content"),
+							Class("todo-input"),
+							Placeholder("Add a task and press Enter..."),
+							AutoComplete("off"),
+							Attr("autofocus"),
+							Required(),
+						),
+					),
+					Button(Type("submit"), Class("btn btn-primary"), Text("Add task")),
 				),
 			),
 
-			Hr(Class("divider")),
+			Section(
+				Class("search-strip"),
+				Attr("aria-label", "Search tasks"),
+				Div(
+					Class("search-field"),
+					Raw(`<svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>`),
+					Label(For("search"), Class("sr-only"), Text("Search tasks")),
+					Input(
+						Class("search-input"),
+						ID("search"),
+						Type("search"),
+						Name("keyword"),
+						AutoComplete("off"),
+						hx.Trigger("input changed delay:200ms, search, keyup delay:200ms"),
+						hx.Get("/todos/search"),
+						hx.Target("#todoList"),
+						hx.Swap("innerHTML"),
+						Placeholder("Search tasks..."),
+					),
+				),
+				stripHintHTML(len(list), len(list), "", false),
+			),
+
 			Ul(
 				ID("todoList"),
 				Class("todo-list"),
-				todoListHTML(list),
+				Attr("aria-label", "Tasks"),
+				todoListHTML(list, ""),
 			),
-		),
+		},
 	)
 
 	p.Render(w)

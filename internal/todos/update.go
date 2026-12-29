@@ -2,6 +2,7 @@ package todos
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/gofrs/uuid/v5"
 	"go.leapkit.dev/core/server"
@@ -19,7 +20,9 @@ func Update(w http.ResponseWriter, r *http.Request) {
 	}
 
 	r.ParseForm()
-	todo.Content = r.FormValue("content")
+	if next := strings.TrimSpace(r.FormValue("content")); next != "" {
+		todo.Content = next
+	}
 
 	err = todos.Update(&todo)
 	if err != nil {

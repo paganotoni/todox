@@ -2,8 +2,10 @@ package todos
 
 import (
 	"net/http"
+	"strings"
 
 	"go.leapkit.dev/core/server"
+	. "maragu.dev/gomponents"
 )
 
 func Create(w http.ResponseWriter, r *http.Request) {
@@ -14,18 +16,21 @@ func Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	todo := Instance{
-		Content: r.FormValue("Content"),
-	}
-
-	todo.Completed = false
 	todos := r.Context().Value("todoService").(*service)
+	content := strings.TrimSpace(r.FormValue("Content"))
 
-	err = todos.Create(&todo)
-	if err != nil {
-		server.Error(w, err, http.StatusInternalServerError)
+	if content != "" {
+		todo := Instance{
+			Content:   content,
+			Completed: false,
+		}
 
-		return
+		err = todos.Create(&todo)
+		if err != nil {
+			server.Error(w, err, http.StatusInternalServerError)
+
+			return
+		}
 	}
 
 	list, err := todos.List()
@@ -35,5 +40,10 @@ func Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	todoListHTML(list).Render(w)
+	Group{
+		todoListHTML(list, ""),
+		headerTallyHTML(list, true),
+		progressTrackHTML(list, true),
+		stripHintHTML(len(list), len(list), "", true),
+	}.Render(w)
 }
