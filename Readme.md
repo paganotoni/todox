@@ -45,7 +45,7 @@ Other available database tool commands:
 go tool db create                       # Create the database
 go tool db drop                         # Drop the database
 go tool db reset                        # Drop, create, and migrate the database
-go tool db generate_migration <name>    # Generate a new SQL migration in internal/migrations
+go tool db generate_migration <name>    # Generate a new SQL migration in internal/system/migrations
 ```
 
 You can also run the embedded migrator directly with `go run ./cmd/migrate`.

@@ -24,7 +24,7 @@ test.describe('todos', { tags: ['todos'] }, () => {
   };
 
   test('renders the empty state and loads the stylesheet', async ({ request, screen }) => {
-    const css = await request.get('/public/application.css');
+    const css = await request.get('/assets/application.css');
 
     await expect(screen.getByRole('heading', 'TodoX')).toBeVisible();
     await expect(screen.getByText('All clear')).toBeVisible();

@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"todox/internal"
-	"todox/internal/migrations"
+	"todox/internal/system"
 
 	_ "github.com/mattn/go-sqlite3" // sqlite3 driver
 	"go.leapkit.dev/core/db"
@@ -27,7 +27,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	err = db.RunMigrations(migrations.All, conn)
+	err = db.RunMigrations(system.Migrations, conn)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Error running migrations:", err)
 		os.Exit(1)

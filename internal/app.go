@@ -2,25 +2,16 @@ package internal
 
 import (
 	"cmp"
-	"context"
 	"database/sql"
-	"net/http"
 	"os"
 	"sync"
 
+	"todox/internal/system"
 	"todox/internal/todos"
-	"todox/public"
 
 	"go.leapkit.dev/core/db"
 	"go.leapkit.dev/core/server"
 )
-
-// Server is the runnable HTTP server returned by New.
-type Server interface {
-	Addr() string
-	Handler() http.Handler
-	ListenAndServe(ctx context.Context) error
-}
 
 var (
 	dbFnOnce sync.Once
@@ -51,7 +42,7 @@ func DBFn() (*sql.DB, error) {
 }
 
 // New mounts the routes for the application and attaches shared services.
-func New() Server {
+func New() *server.Server {
 	services := server.NewServices(
 		todos.ServiceKey.Bind(todos.NewService(DBFn)),
 	)
@@ -59,7 +50,7 @@ func New() Server {
 	r := server.New(
 		server.WithHost(cmp.Or(os.Getenv("HOST"), "0.0.0.0")),
 		server.WithPort(cmp.Or(os.Getenv("PORT"), "3000")),
-		server.WithAssets(public.Files, "/public/"),
+		server.WithAssets(system.Assets, "/assets"),
 		server.WithServices(services),
 	)
 
