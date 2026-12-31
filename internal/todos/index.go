@@ -3,6 +3,7 @@ package todos
 import (
 	"net/http"
 
+	"go.leapkit.dev/core/assets"
 	"go.leapkit.dev/core/server"
 	. "maragu.dev/gomponents"
 	. "maragu.dev/gomponents/html"
@@ -20,14 +21,7 @@ func Index(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	cssPath := "/public/application.css"
-	if vlr := server.Valuer(r.Context()); vlr != nil {
-		if assetPath, ok := vlr.Value("assetPath").(func(string) (string, error)); ok {
-			if p, err := assetPath("application.css"); err == nil {
-				cssPath = p
-			}
-		}
-	}
+	cssPath := assets.Path(r.Context(), "application.css")
 
 	p := page(
 		cssPath,
